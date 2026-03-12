@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="DB_taxiModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="Tbl_Car">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" />
+    <Property Name="numberPlate" Type="nvarchar" MaxLength="50" />
+    <Property Name="ownership" Type="int" />
+    <Property Name="id_driver" Type="int" />
+  </EntityType>
+  <EntityType Name="Tbl_Customer">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" />
+    <Property Name="family" Type="nvarchar" MaxLength="50" />
+    <Property Name="nationalCode" Type="nvarchar" MaxLength="10" />
+    <Property Name="address" Type="nvarchar" MaxLength="100" />
+    <Property Name="tell" Type="nvarchar" MaxLength="100" />
+    <Property Name="name_avenue" Type="nvarchar" MaxLength="20" />
+    <Property Name="name_code_alley" Type="nvarchar" MaxLength="50" />
+    <Property Name="code_home" Type="int" />
+    <Property Name="code_customer" Type="int" />
+  </EntityType>
+  <EntityType Name="Tbl_Driver">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" />
+    <Property Name="family" Type="nvarchar" MaxLength="50" />
+    <Property Name="nationalCode" Type="nvarchar" MaxLength="10" />
+    <Property Name="address" Type="nvarchar" MaxLength="100" />
+    <Property Name="tell" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="Tbl_Request">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="id_driver" Type="int" />
+    <Property Name="id_car" Type="int" />
+    <Property Name="id_customer" Type="int" />
+    <Property Name="mabda" Type="nvarchar" MaxLength="150" />
+    <Property Name="maghsad" Type="nvarchar" MaxLength="150" />
+    <Property Name="date" Type="date" />
+    <Property Name="cost" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="Tbl_setting">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="colorname" Type="nvarchar" MaxLength="50" />
+    <Property Name="set_login" Type="int" />
+    <Property Name="username" Type="nvarchar" MaxLength="50" />
+    <Property Name="pass" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Tbl_Type_ownership">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="nameType" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <Association Name="FK_Tbl_Car_Tbl_Type_ownership">
+    <End Role="Tbl_Type_ownership" Type="Self.Tbl_Type_ownership" Multiplicity="0..1" />
+    <End Role="Tbl_Car" Type="Self.Tbl_Car" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Tbl_Type_ownership">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Tbl_Car">
+        <PropertyRef Name="ownership" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Tbl_Request_Tbl_Car">
+    <End Role="Tbl_Car" Type="Self.Tbl_Car" Multiplicity="0..1" />
+    <End Role="Tbl_Request" Type="Self.Tbl_Request" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Tbl_Car">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Tbl_Request">
+        <PropertyRef Name="id_car" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Tbl_Request_Tbl_Customer">
+    <End Role="Tbl_Customer" Type="Self.Tbl_Customer" Multiplicity="0..1" />
+    <End Role="Tbl_Request" Type="Self.Tbl_Request" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Tbl_Customer">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Tbl_Request">
+        <PropertyRef Name="id_customer" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Tbl_Request_Tbl_Driver">
+    <End Role="Tbl_Driver" Type="Self.Tbl_Driver" Multiplicity="0..1" />
+    <End Role="Tbl_Request" Type="Self.Tbl_Request" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Tbl_Driver">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Tbl_Request">
+        <PropertyRef Name="id_driver" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="SP_car" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <Function Name="sp_reqest_service" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <EntityContainer Name="DB_taxiModelStoreContainer">
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Tbl_Car" EntityType="Self.Tbl_Car" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Tbl_Customer" EntityType="Self.Tbl_Customer" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Tbl_Driver" EntityType="Self.Tbl_Driver" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Tbl_Request" EntityType="Self.Tbl_Request" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Tbl_setting" EntityType="Self.Tbl_setting" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Tbl_Type_ownership" EntityType="Self.Tbl_Type_ownership" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Tbl_Car_Tbl_Type_ownership" Association="Self.FK_Tbl_Car_Tbl_Type_ownership">
+      <End Role="Tbl_Type_ownership" EntitySet="Tbl_Type_ownership" />
+      <End Role="Tbl_Car" EntitySet="Tbl_Car" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Tbl_Request_Tbl_Car" Association="Self.FK_Tbl_Request_Tbl_Car">
+      <End Role="Tbl_Car" EntitySet="Tbl_Car" />
+      <End Role="Tbl_Request" EntitySet="Tbl_Request" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Tbl_Request_Tbl_Customer" Association="Self.FK_Tbl_Request_Tbl_Customer">
+      <End Role="Tbl_Customer" EntitySet="Tbl_Customer" />
+      <End Role="Tbl_Request" EntitySet="Tbl_Request" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Tbl_Request_Tbl_Driver" Association="Self.FK_Tbl_Request_Tbl_Driver">
+      <End Role="Tbl_Driver" EntitySet="Tbl_Driver" />
+      <End Role="Tbl_Request" EntitySet="Tbl_Request" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

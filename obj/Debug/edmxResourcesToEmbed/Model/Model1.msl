@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="DB_taxiModelStoreContainer" CdmEntityContainer="DB_taxiEntities2">
+    <EntitySetMapping Name="sysdiagrams">
+      <EntityTypeMapping TypeName="DB_taxiModel.sysdiagram">
+        <MappingFragment StoreEntitySet="sysdiagrams">
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+          <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Tbl_Car">
+      <EntityTypeMapping TypeName="DB_taxiModel.Tbl_Car">
+        <MappingFragment StoreEntitySet="Tbl_Car">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="numberPlate" ColumnName="numberPlate" />
+          <ScalarProperty Name="ownership" ColumnName="ownership" />
+          <ScalarProperty Name="id_driver" ColumnName="id_driver" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Tbl_Customer">
+      <EntityTypeMapping TypeName="DB_taxiModel.Tbl_Customer">
+        <MappingFragment StoreEntitySet="Tbl_Customer">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="family" ColumnName="family" />
+          <ScalarProperty Name="nationalCode" ColumnName="nationalCode" />
+          <ScalarProperty Name="address" ColumnName="address" />
+          <ScalarProperty Name="tell" ColumnName="tell" />
+          <ScalarProperty Name="name_avenue" ColumnName="name_avenue" />
+          <ScalarProperty Name="name_code_alley" ColumnName="name_code_alley" />
+          <ScalarProperty Name="code_home" ColumnName="code_home" />
+          <ScalarProperty Name="code_customer" ColumnName="code_customer" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Tbl_Driver">
+      <EntityTypeMapping TypeName="DB_taxiModel.Tbl_Driver">
+        <MappingFragment StoreEntitySet="Tbl_Driver">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="family" ColumnName="family" />
+          <ScalarProperty Name="nationalCode" ColumnName="nationalCode" />
+          <ScalarProperty Name="address" ColumnName="address" />
+          <ScalarProperty Name="tell" ColumnName="tell" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Tbl_Request">
+      <EntityTypeMapping TypeName="DB_taxiModel.Tbl_Request">
+        <MappingFragment StoreEntitySet="Tbl_Request">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="id_driver" ColumnName="id_driver" />
+          <ScalarProperty Name="id_car" ColumnName="id_car" />
+          <ScalarProperty Name="id_customer" ColumnName="id_customer" />
+          <ScalarProperty Name="mabda" ColumnName="mabda" />
+          <ScalarProperty Name="maghsad" ColumnName="maghsad" />
+          <ScalarProperty Name="date" ColumnName="date" />
+          <ScalarProperty Name="cost" ColumnName="cost" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Tbl_Type_ownership">
+      <EntityTypeMapping TypeName="DB_taxiModel.Tbl_Type_ownership">
+        <MappingFragment StoreEntitySet="Tbl_Type_ownership">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="nameType" ColumnName="nameType" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="SP_car" FunctionName="DB_taxiModel.Store.SP_car">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DB_taxiModel.SP_car_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="numberPlate" ColumnName="numberPlate" />
+          <ScalarProperty Name="nameType" ColumnName="nameType" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_reqest_service" FunctionName="DB_taxiModel.Store.sp_reqest_service">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DB_taxiModel.sp_reqest_service_Result">
+          <ScalarProperty Name="nameCar" ColumnName="nameCar" />
+          <ScalarProperty Name="numberPlate" ColumnName="numberPlate" />
+          <ScalarProperty Name="namedriver" ColumnName="namedriver" />
+          <ScalarProperty Name="namecustomer" ColumnName="namecustomer" />
+          <ScalarProperty Name="idcustumer" ColumnName="idcustumer" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="cost" ColumnName="cost" />
+          <ScalarProperty Name="date" ColumnName="date" />
+          <ScalarProperty Name="mabda" ColumnName="mabda" />
+          <ScalarProperty Name="maghsad" ColumnName="maghsad" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <EntitySetMapping Name="Tbl_setting">
+      <EntityTypeMapping TypeName="DB_taxiModel.Tbl_setting">
+        <MappingFragment StoreEntitySet="Tbl_setting">
+          <ScalarProperty Name="pass" ColumnName="pass" />
+          <ScalarProperty Name="username" ColumnName="username" />
+          <ScalarProperty Name="set_login" ColumnName="set_login" />
+          <ScalarProperty Name="colorname" ColumnName="colorname" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="DB_taxiModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="sysdiagram">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <EntityType Name="Tbl_Car">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="numberPlate" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ownership" Type="Int32" />
+    <Property Name="id_driver" Type="Int32" />
+    <NavigationProperty Name="Tbl_Type_ownership" Relationship="Self.FK_Tbl_Car_Tbl_Type_ownership" FromRole="Tbl_Car" ToRole="Tbl_Type_ownership" />
+    <NavigationProperty Name="Tbl_Request" Relationship="Self.FK_Tbl_Request_Tbl_Car" FromRole="Tbl_Car" ToRole="Tbl_Request" />
+  </EntityType>
+  <EntityType Name="Tbl_Customer">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="family" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="nationalCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="address" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="tell" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="name_avenue" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="name_code_alley" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="code_home" Type="Int32" />
+    <Property Name="code_customer" Type="Int32" />
+    <NavigationProperty Name="Tbl_Request" Relationship="Self.FK_Tbl_Request_Tbl_Customer" FromRole="Tbl_Customer" ToRole="Tbl_Request" />
+  </EntityType>
+  <EntityType Name="Tbl_Driver">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="family" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="nationalCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="address" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="tell" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Tbl_Request" Relationship="Self.FK_Tbl_Request_Tbl_Driver" FromRole="Tbl_Driver" ToRole="Tbl_Request" />
+  </EntityType>
+  <EntityType Name="Tbl_Request">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="id_driver" Type="Int32" />
+    <Property Name="id_car" Type="Int32" />
+    <Property Name="id_customer" Type="Int32" />
+    <Property Name="mabda" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="maghsad" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="date" Type="DateTime" Precision="0" />
+    <Property Name="cost" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Tbl_Car" Relationship="Self.FK_Tbl_Request_Tbl_Car" FromRole="Tbl_Request" ToRole="Tbl_Car" />
+    <NavigationProperty Name="Tbl_Customer" Relationship="Self.FK_Tbl_Request_Tbl_Customer" FromRole="Tbl_Request" ToRole="Tbl_Customer" />
+    <NavigationProperty Name="Tbl_Driver" Relationship="Self.FK_Tbl_Request_Tbl_Driver" FromRole="Tbl_Request" ToRole="Tbl_Driver" />
+  </EntityType>
+  <EntityType Name="Tbl_Type_ownership">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="nameType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Tbl_Car" Relationship="Self.FK_Tbl_Car_Tbl_Type_ownership" FromRole="Tbl_Type_ownership" ToRole="Tbl_Car" />
+  </EntityType>
+  <Association Name="FK_Tbl_Car_Tbl_Type_ownership">
+    <End Role="Tbl_Type_ownership" Type="Self.Tbl_Type_ownership" Multiplicity="0..1" />
+    <End Role="Tbl_Car" Type="Self.Tbl_Car" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Tbl_Type_ownership">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Tbl_Car">
+        <PropertyRef Name="ownership" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Tbl_Request_Tbl_Car">
+    <End Role="Tbl_Car" Type="Self.Tbl_Car" Multiplicity="0..1" />
+    <End Role="Tbl_Request" Type="Self.Tbl_Request" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Tbl_Car">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Tbl_Request">
+        <PropertyRef Name="id_car" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Tbl_Request_Tbl_Customer">
+    <End Role="Tbl_Customer" Type="Self.Tbl_Customer" Multiplicity="0..1" />
+    <End Role="Tbl_Request" Type="Self.Tbl_Request" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Tbl_Customer">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Tbl_Request">
+        <PropertyRef Name="id_customer" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Tbl_Request_Tbl_Driver">
+    <End Role="Tbl_Driver" Type="Self.Tbl_Driver" Multiplicity="0..1" />
+    <End Role="Tbl_Request" Type="Self.Tbl_Request" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Tbl_Driver">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Tbl_Request">
+        <PropertyRef Name="id_driver" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="DB_taxiEntities2" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
+    <EntitySet Name="Tbl_Car" EntityType="Self.Tbl_Car" />
+    <EntitySet Name="Tbl_Customer" EntityType="Self.Tbl_Customer" />
+    <EntitySet Name="Tbl_Driver" EntityType="Self.Tbl_Driver" />
+    <EntitySet Name="Tbl_Request" EntityType="Self.Tbl_Request" />
+    <EntitySet Name="Tbl_Type_ownership" EntityType="Self.Tbl_Type_ownership" />
+    <AssociationSet Name="FK_Tbl_Car_Tbl_Type_ownership" Association="Self.FK_Tbl_Car_Tbl_Type_ownership">
+      <End Role="Tbl_Type_ownership" EntitySet="Tbl_Type_ownership" />
+      <End Role="Tbl_Car" EntitySet="Tbl_Car" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Tbl_Request_Tbl_Car" Association="Self.FK_Tbl_Request_Tbl_Car">
+      <End Role="Tbl_Car" EntitySet="Tbl_Car" />
+      <End Role="Tbl_Request" EntitySet="Tbl_Request" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Tbl_Request_Tbl_Customer" Association="Self.FK_Tbl_Request_Tbl_Customer">
+      <End Role="Tbl_Customer" EntitySet="Tbl_Customer" />
+      <End Role="Tbl_Request" EntitySet="Tbl_Request" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Tbl_Request_Tbl_Driver" Association="Self.FK_Tbl_Request_Tbl_Driver">
+      <End Role="Tbl_Driver" EntitySet="Tbl_Driver" />
+      <End Role="Tbl_Request" EntitySet="Tbl_Request" />
+    </AssociationSet>
+    <FunctionImport Name="SP_car" ReturnType="Collection(DB_taxiModel.SP_car_Result)" />
+    <FunctionImport Name="sp_reqest_service" ReturnType="Collection(DB_taxiModel.sp_reqest_service_Result)" />
+    <EntitySet Name="Tbl_setting" EntityType="DB_taxiModel.Tbl_setting" />
+  </EntityContainer>
+  <ComplexType Name="SP_car_Result">
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="String" Name="name" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="numberPlate" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="nameType" Nullable="true" MaxLength="50" />
+  </ComplexType>
+  <ComplexType Name="sp_reqest_service_Result">
+    <Property Type="String" Name="nameCar" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="numberPlate" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="namedriver" Nullable="true" MaxLength="101" />
+    <Property Type="String" Name="namecustomer" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="idcustumer" Nullable="false" />
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="String" Name="cost" Nullable="true" MaxLength="20" />
+    <Property Type="DateTime" Name="date" Nullable="true" />
+    <Property Type="String" Name="mabda" Nullable="true" MaxLength="150" />
+    <Property Type="String" Name="maghsad" Nullable="true" MaxLength="150" />
+  </ComplexType>
+  <EntityType Name="Tbl_setting">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="colorname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="set_login" Type="Int32" />
+    <Property Name="username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="pass" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+  </EntityType>
+</Schema>
